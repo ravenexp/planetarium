@@ -137,7 +137,7 @@ impl Canvas {
 
                 let pixval = self.eval_spot_pixel(position, &shape_inv, intensity, j, i);
 
-                // Compose light spot patterns using linear intesity addition
+                // Compose light spot patterns using linear intensity addition
                 // with numeric saturation instead of wrapping overflow.
                 self.pixbuf[pix_off] = self.pixbuf[pix_off].saturating_add(pixval);
             }

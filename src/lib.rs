@@ -334,7 +334,7 @@ pub type SpotId = usize;
 /// Light spot rendering parameters
 #[derive(Debug, Clone, Copy)]
 struct SpotRec {
-    /// Ligth spot centroid position
+    /// Light spot centroid position
     position: Point,
 
     /// Relative spot position offset

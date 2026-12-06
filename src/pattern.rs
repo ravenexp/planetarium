@@ -31,10 +31,10 @@ pub(crate) struct AiryPattern {
 impl AiryPattern {
     /// Fudge factor for the effective spot radius estimation
     ///
-    /// The unit radius is the radius of the Airy disc at the first minumum,
+    /// The unit radius is the radius of the Airy disc at the first minimum,
     /// also known as the diffraction radius.
     /// The effective (rasterized) spot radius is arbitrarily chosen as
-    /// the radius of the second Airy disc minumum.
+    /// the radius of the second Airy disc minimum.
     pub(crate) const SIZE_FACTOR: f32 = J1_ZERO2 / J1_ZERO1;
 
     /// Airy intensity pattern LUT size
