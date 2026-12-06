@@ -11,7 +11,7 @@
 
 use std::io::{Cursor, Write};
 
-use png::{BitDepth, ColorType, Encoder, ScaledFloat};
+use png::{BitDepth, ColorType, Compression, Encoder, ScaledFloat};
 
 use crate::{Canvas, EncoderError, Window};
 
@@ -33,6 +33,7 @@ impl Canvas {
         encoder.set_depth(BitDepth::Eight);
         // sRGB compression gamma = 1 / 2.2 = 0.45455 (rounded)
         encoder.set_source_gamma(ScaledFloat::from_scaled(45455));
+        encoder.set_compression(Compression::Fastest);
 
         // FIXME: Do we need error handling here?
         let mut writer = encoder.write_header().unwrap();
@@ -68,6 +69,7 @@ impl Canvas {
         encoder.set_color(ColorType::Grayscale);
         encoder.set_depth(BitDepth::Sixteen);
         encoder.set_source_gamma(ScaledFloat::new(1.0));
+        encoder.set_compression(Compression::Fastest);
 
         // FIXME: Do we need error handling here?
         let mut writer = encoder.write_header().unwrap();
@@ -109,6 +111,7 @@ impl Canvas {
         encoder.set_depth(BitDepth::Eight);
         // sRGB compression gamma = 1 / 2.2 = 0.45455 (rounded)
         encoder.set_source_gamma(ScaledFloat::from_scaled(45455));
+        encoder.set_compression(Compression::Fastest);
 
         // FIXME: Do we need error handling here?
         let mut writer = encoder.write_header().unwrap();
@@ -148,6 +151,7 @@ impl Canvas {
         encoder.set_color(ColorType::Grayscale);
         encoder.set_depth(BitDepth::Sixteen);
         encoder.set_source_gamma(ScaledFloat::new(1.0));
+        encoder.set_compression(Compression::Fastest);
 
         // FIXME: Do we need error handling here?
         let mut writer = encoder.write_header().unwrap();
@@ -198,7 +202,7 @@ mod tests {
     #[test]
     fn export_png8bpp() {
         let img = mkimage().export_image(ImageFormat::PngGamma8Bpp).unwrap();
-        assert_eq!(img.len(), 1256);
+        assert_eq!(img.len(), 1587);
     }
 
     #[test]
@@ -208,7 +212,7 @@ mod tests {
         let img = mkimage()
             .export_window_image(wnd, ImageFormat::PngGamma8Bpp)
             .unwrap();
-        assert_eq!(img.len(), 425);
+        assert_eq!(img.len(), 453);
     }
 
     #[test]
@@ -216,13 +220,13 @@ mod tests {
         let img = mkimage()
             .export_subsampled_image((2, 2), ImageFormat::PngGamma8Bpp)
             .unwrap();
-        assert_eq!(img.len(), 403);
+        assert_eq!(img.len(), 788);
     }
 
     #[test]
     fn export_png16bpp() {
         let img = mkimage().export_image(ImageFormat::PngLinear16Bpp).unwrap();
-        assert_eq!(img.len(), 2561);
+        assert_eq!(img.len(), 2465);
     }
 
     #[test]
@@ -232,7 +236,7 @@ mod tests {
         let img = mkimage()
             .export_window_image(wnd, ImageFormat::PngLinear16Bpp)
             .unwrap();
-        assert_eq!(img.len(), 771);
+        assert_eq!(img.len(), 814);
     }
 
     #[test]
@@ -240,6 +244,6 @@ mod tests {
         let img = mkimage()
             .export_subsampled_image((2, 2), ImageFormat::PngLinear16Bpp)
             .unwrap();
-        assert_eq!(img.len(), 719);
+        assert_eq!(img.len(), 983);
     }
 }
