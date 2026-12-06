@@ -15,4 +15,4 @@ default = ["png"]
 
 [dependencies]
 libm = "0.2"
-png = { version = "0.17.7", optional = true }
+png = { version = "0.18", optional = true }
