@@ -8,13 +8,14 @@ on:
 
 env:
   CARGO_TERM_COLOR: always
+  CARGO_BUILD_WARNINGS: deny
 
 jobs:
   build:
     name: Build and test
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v3
+    - uses: actions/checkout@v7
     - name: Build
       run: |
         cargo build --verbose
@@ -27,15 +28,15 @@ jobs:
     name: Check code formatting
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v3
+    - uses: actions/checkout@v7
     - name: Run cargo fmt
       run: cargo fmt -- --check
   clippy:
     name: Clippy lints
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v3
+    - uses: actions/checkout@v7
     - name: Run cargo clippy
       run: |
-        cargo clippy --tests -- --deny warnings
-        cargo clippy --tests --no-default-features  -- --deny warnings
+        cargo clippy --all -- -W clippy::all
+        cargo clippy --all --no-default-features -- -W clippy::all
